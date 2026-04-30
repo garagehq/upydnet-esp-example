@@ -1,0 +1,8 @@
+## Reference application dependencies.
+##
+## We depend on the published esp-dl component. ESP32-P4 per-channel Conv
+## requires esp-dl >= 3.3.1; the 3.3.* line works for both S3 and P4 targets.
+dependencies:
+  espressif/esp-dl: "^3.3.1"
+  idf:
+    version: ">=5.3.0"

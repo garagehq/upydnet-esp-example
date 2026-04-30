@@ -1,0 +1,10 @@
+# ESP-IDF partition table: nvs / phy_init / app + a 256 KiB partition for the
+# .espdl model. The model partition uses subtype 0x40 (any/data) so it is
+# accessible via esp_partition_find with type=DATA. ESP-DL's dl::Model
+# constructor accepts a partition label and reads from there.
+#
+# Name,    Type, SubType, Offset,  Size,    Flags
+nvs,       data, nvs,     0x9000,  0x6000,
+phy_init,  data, phy,     0xf000,  0x1000,
+factory,   app,  factory, 0x10000, 2048K,
+model,     data, 0x40,    ,        256K,
